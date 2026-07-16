@@ -1,7 +1,12 @@
+import Header from "../components/Header"
+
 function Shop() {
     return (
         <>
-        <h1>Shop</h1>
+        <Header />
+        <main>
+            <h1>Shop</h1>
+        </main>
         </>
     )
 }
