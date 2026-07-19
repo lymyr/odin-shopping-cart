@@ -56,7 +56,7 @@ function Card({id, title, price, image, cart, setCart, isCart,  cartIndex, cartI
 
     function handleUpdateCart() {
         let cartCopy = [...cart];
-        if (amount === 0) {
+        if (amount === 0 || amount === "0") {
             cartCopy.splice(cartIndex, 1)
         }
         else if (amount != "") {
