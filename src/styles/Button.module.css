@@ -16,6 +16,19 @@
     letter-spacing: -1px;
 }
 
+.checkoutBtn {
+    composes: button;
+    padding: 8px 24px;
+    background-color: rgb(0, 140, 255);
+    color: white;
+    font-weight: 800;
+}
+
+.checkoutBtn:hover {
+    letter-spacing: 0px;
+    font-weight: 800;
+}
+
 .disabled {
     background-color: rgb(228, 228, 228);
     color: rgb(99, 99, 99);
