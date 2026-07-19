@@ -1,8 +1,8 @@
 import { useState } from "react"
 import styles from "../styles/Card.module.css"
 
-function Card({id, title, price, image, cart, setCart}) {
-    const [amount, setAmount] = useState(1);
+function Card({id, title, price, image, cart, setCart, isCart,  cartIndex, cartItemAmount}) {
+    const [amount, setAmount] = useState(isCart ? cartItemAmount : 1);
 
     function isNumber(inp) {
         const regex = /^[0-9]+$/
@@ -49,15 +49,41 @@ function Card({id, title, price, image, cart, setCart}) {
                     price,
                     image,
                     amount,
-                }])
+                }])  
         }
+        setAmount(1);
+    }
+
+    function handleUpdateCart() {
+        let cartCopy = [...cart];
+        if (amount === 0) {
+            cartCopy.splice(cartIndex, 1)
+        }
+        else if (amount != "") {
+            cartCopy[cartIndex].amount = amount
+        }
+        setCart(cartCopy)
     }
 
     function isValidAmount() {
-        if (amount != 0 && amount !== "")
-            return true
-        else return false
+        if (!isCart) {
+            if (amount != 0 && amount !== "")
+                return true
+            else return false
+        }
+        else {
+            if (amount !== "" )
+                return true
+            else return false
+        }
     }
+
+    function amountHasChanged() {
+        if (isCart)
+            return cart[cartIndex].amount !== amount
+        return true
+    }
+
     return (
         <div className={styles.card}>
             <div className={styles.imageContainer}>
@@ -75,14 +101,16 @@ function Card({id, title, price, image, cart, setCart}) {
                         if (amount == "") setAmount(1)
                         else setAmount(parseInt(amount)+1)
                     }}>+</button>
-                    <button className={isValidAmount() && amount !== 1 ? styles.quantBtn : styles.disabledQuantBtn} onClick={() => amount > 1 && setAmount(parseInt(amount)-1)}>-</button>
+                    <button className={isValidAmount() && ((!isCart && amount !== 1) || (isCart && amount !== 0)) ? styles.quantBtn : styles.disabledQuantBtn} onClick={() => ((!isCart && amount > 1) || (isCart && amount > 0)) && setAmount(parseInt(amount)-1)}>-</button>
                 </div>
             </div>
-            {!isValidAmount() && <p className={styles.error}>please input a valid amount</p>}
-            <button className={ isValidAmount() ? styles.cartBtn : styles.disabledCartBtn} onClick={() => {
-                        if (isValidAmount())
+            {!isCart && !isValidAmount() && <p className={styles.error}>please input a valid amount</p>}
+            <button className={ isValidAmount() && amountHasChanged() ? styles.cartBtn : styles.disabledCartBtn} onClick={() => {
+                        if (!isCart && isValidAmount())
                             handleAddCart()
-                }}>Add to cart</button>
+                        else if (isCart && isValidAmount() && amountHasChanged())
+                            handleUpdateCart()
+            }}>{isCart ? "Apply Changes" : "Add to Cart"}</button>
         </div>
     )
 }

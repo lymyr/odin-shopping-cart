@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react"
 import Card from "../components/Card"
-import { useOutletContext } from "react-router";
+import { useLocation, useOutletContext } from "react-router";
 
 function useFetchProducts(productCache, setProductCache) {
     const [products, setProducts] = useState(null);
@@ -39,7 +39,8 @@ function useFetchProducts(productCache, setProductCache) {
 function Shop() {
     const [cart, setCart, productCache, setProductCache] = useOutletContext()
     const { products, loading, error } = useFetchProducts(productCache, setProductCache)
-    
+    const isCart = useLocation().pathname === "/cart"
+
     if (loading)
         return ( 
             <h1>Loading</h1>
@@ -53,16 +54,18 @@ function Shop() {
     else if (products != null) {
         return (
             <div>
-                <div>
-                    {products.map(product => 
+                <div className={"shopWrapper"}>
+                    {products.map((product, index) => 
                         <Card 
                             key={product.id} 
                             id = {product.id}
                             title={product.title} 
                             price={product.price}
                             image={product.image}
+                            prodIndex={index}
                             cart={cart}
                             setCart={setCart}
+                            isCart={isCart}
                         />
                     )}
                 </div>
