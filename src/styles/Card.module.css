@@ -1,0 +1,97 @@
+div:has( > .card) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    justify-content: center;
+    gap:16px;
+}
+
+.card {
+    display: flex;
+    flex-direction: column;
+    padding: 8px;
+    gap:4px;
+    background-color: white;
+    border-radius: 2px;
+    box-shadow: 1px 2px 4px rgb(222, 222, 222);
+    height: fit-content;
+}
+
+.imageContainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 200px;
+    padding: 16px;
+    background-color: white;
+}
+
+.imageContainer img {
+    max-height: 100%;
+}
+
+.title {
+    display: flex;
+    letter-spacing: -0.5px;
+    font-size: 1rem;
+
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    overflow: hidden;
+}
+
+.price {
+    color: orangered;
+    font-weight: 800;
+    font-size: 1.4rem;
+    letter-spacing: 1.5px;
+}
+.inputGroup {
+    display: flex;
+    gap: 4px;
+}
+
+.inputGroup input {
+    width: 100%;
+}
+
+.inputGroup div {
+    display: flex;
+    gap: 2px;
+}
+
+.quantBtn {
+    composes: button from "./Button.module.css";
+    width: 2rem;
+    font-size: 0.85rem;
+}
+
+.cartBtn {
+    composes: button from "./Button.module.css";
+    padding: 8px 0px;
+    font-size:1.1rem;
+    background-color: rgb(73, 123, 159);
+    color:rgb(241, 251, 255);
+}
+
+.cartBtn:hover {
+    background-color: rgb(43, 136, 207);
+}
+
+.disabledCartBtn {
+    composes: disabled from "./Button.module.css";
+    padding: 8px 0px;
+    font-size:1.1rem;
+}
+
+.disabledQuantBtn {
+    composes: disabled from "./Button.module.css";
+    width: 2rem;
+    font-size: 0.85rem;
+}
+
+.error {
+    font-size: 0.7rem;
+    letter-spacing: -0.2px;
+    color: rgb(158, 0, 0);
+}

@@ -1,0 +1,87 @@
+@font-face {
+  font-family: Nunito;
+  src: url("./fonts/Nunito/Nunito-VariableFont_wght.ttf");
+}
+:root {
+  font-family: Nunito, Arial, Helvetica, sans-serif;
+
+  --main-color: rgb(250, 181, 2);
+  --main-text-color: rgb(60, 50, 41);
+
+  --secondary-color: rgb(66, 54, 85);
+}
+
+
+body {
+    background-color: rgb(238, 240, 241);
+}
+
+header > div,
+main > div {
+    max-width: 1086px;
+    margin: auto;
+    padding: 8px 16px;
+}
+
+header {
+    background-color: var(--main-color);
+    color: var(--main-text-color);
+    box-shadow: 0px 1px 4px rgb(179, 179, 179);
+    position: sticky;
+    top:0;
+}
+header > div {
+    display: flex;
+    justify-content: space-between;
+    gap:16px;
+    align-items: center;
+    height: 100%;
+}
+
+header h1 {
+    font-size: 1.6rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+header nav {
+    display: flex;
+    gap: 4px;
+}
+
+header nav a {
+    position: relative;
+    text-decoration: none;
+    color: var(--main-text-color);
+    padding: 4px 12px;
+    border-radius: 4px;
+    transition: transform 150ms ease-out;
+}
+
+header nav a > p {
+    display:flex;
+    background-color: rgb(150, 21, 21);
+    color: white;
+    font-weight: bold;
+    justify-content: center;
+    align-items: center;
+    height: 18px;
+    width: 18px;
+    border-radius: 99px;
+    font-size: 0.65rem;
+    position: absolute;
+    top: -4px;
+    right: -6px
+}
+
+header nav a:hover p,
+header nav a:hover {
+    transform: scale(1.067);
+    font-weight: 600;
+    color: white;
+    background-color: var(--secondary-color);
+}
+
+header nav a:hover p {
+    right: -8px;
+}
