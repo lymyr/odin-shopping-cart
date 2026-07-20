@@ -7,30 +7,27 @@ function useFetchProducts(productCache, setProductCache) {
     const [loading, setLoading] = useState(true)
     const [error, setError] = useState(null);
     useEffect(() => {
-        (async () => {
-            try {
-                setLoading(true)
-                if (productCache.length == 0) { 
+        if (productCache.length > 0) {
+            setProducts(productCache)
+            setLoading(false)
+        }
+        else {
+            (async () => {
+                try {
+                    setLoading(true)
                     const fetchProd = await fetch('https://fakestoreapi.com/products')
                     if (!fetchProd.ok)
                         throw new Error("Server Error")
                     const res = await fetchProd.json()
-                    setProducts(res);
                     setProductCache(res);
                     setError(null)
+                } 
+                catch(e) {
+                    setError(e)
                 }
-                else {
-                    setProducts(productCache)
-                }
-            } 
-            catch(e) {
-                setError(e)
-            }
-            finally {
-                setLoading(false)
-            }
-        })()
-    }, [])
+            })()
+        }
+    }, [productCache, setProductCache])
 
     return {products, loading, error}
 }
