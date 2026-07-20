@@ -1,4 +1,4 @@
-import { describe, it, expect, beforeEach } from "vitest";
+import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import {createMemoryRouter} from 'react-router-dom'
 import routes from "../routes";
@@ -8,25 +8,24 @@ import userEvent from "@testing-library/user-event";
 const router = createMemoryRouter(routes)
 
 describe("Basic renders and navigation", () => {
-    beforeEach(() => {
-        render(<RouterProvider router={router} />);
-    })
-
     it("renders home page", () => {
-        expect(screen.getByRole("heading").textContent).toMatch(/Home/i);
+        const page = render(<RouterProvider router={router} />);
+        expect(page).toMatchSnapshot();
     });
 
     it("navigates to cart page", async () => {
+        const page = render(<RouterProvider router={router} />);
         const user = userEvent.setup()
-        const cartLink = screen.getByRole("link", {name: "Cart"})
+        const cartLink = screen.getByRole("link", {name: /Cart+/})
         await user.click(cartLink)
-        expect(screen.getByRole("heading").textContent).toMatch(/Cart/i);
+        expect(page).toMatchSnapshot();
     });
 
     it("navigates to shop page", async () => {
+        const page = render(<RouterProvider router={router} />);
         const user = userEvent.setup()
         const cartLink = screen.getByRole("link", {name: "Shop"})
         await user.click(cartLink)
-        expect(screen.getByRole("heading").textContent).toMatch(/Shop/i);
+        expect(page).toMatchSnapshot();
     });
 });
