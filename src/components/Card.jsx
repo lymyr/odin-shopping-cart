@@ -18,7 +18,7 @@ function Card({id, title, price, image, cart, setCart, isCart,  cartIndex, cartI
         else if (isNumber(userInp)) {
             if (userInp.length == 2 && userInp[0] == 0)
                 userInp = userInp[1]
-            setAmount(userInp)
+            setAmount(parseInt(userInp))
         }
     }
 
