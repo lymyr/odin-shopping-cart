@@ -1,6 +1,6 @@
 // Vitest Snapshot v1, https://vitest.dev/guide/snapshot.html
 
-exports[`Basic renders and navigation > navigates to cart page 1`] = `
+exports[`Header navigation > navigates to cart page 1`] = `
 {
   "asFragment": [Function],
   "baseElement": <body>
@@ -167,7 +167,7 @@ exports[`Basic renders and navigation > navigates to cart page 1`] = `
 }
 `;
 
-exports[`Basic renders and navigation > navigates to shop page 1`] = `
+exports[`Header navigation > navigates to shop page 1`] = `
 {
   "asFragment": [Function],
   "baseElement": <body>
@@ -334,7 +334,264 @@ exports[`Basic renders and navigation > navigates to shop page 1`] = `
 }
 `;
 
-exports[`Basic renders and navigation > renders home page 1`] = `
+exports[`Header navigation > renders and navigates to home page 1`] = `
+{
+  "asFragment": [Function],
+  "baseElement": <body>
+    <div>
+      <header>
+        <div>
+          <h1>
+            Odin Shopping Cart
+          </h1>
+          <nav>
+            <a
+              class="activeNav"
+              data-discover="true"
+              href="/"
+            >
+              Home
+            </a>
+            <a
+              data-discover="true"
+              href="/shop"
+            >
+              Shop
+            </a>
+            <a
+              data-discover="true"
+              href="/cart"
+            >
+              Cart 
+              <p>
+                0
+              </p>
+            </a>
+          </nav>
+        </div>
+      </header>
+      <main>
+        <div>
+          <div>
+            <img
+              src="/src/assets/point.jpg"
+            />
+            <h2>
+              Hey! Plz buy our products :)
+            </h2>
+            <p>
+              Look, we’re not playing hard to get. Mostly because we’re desper—uh, I mean, we have cool stuff. So go buy NOW!
+            </p>
+            <p>
+              From the everyday essentials you actually need to those weirdly specific items you impulse-buy at 2:00 AM, we’ve stocked our digital shelves with the absolute best of... well, everything. (GIVE US YOUR MONEY!!)
+            </p>
+          </div>
+          <div>
+            <h3>
+              Here is why you should hit that "Add to Cart" button:
+            </h3>
+            <div>
+              <h4>
+                Zero Fluff
+              </h4>
+              <p>
+                Just awesome, high-quality gear at prices that makes your wallet cry. (oh no)
+              </p>
+            </div>
+            <div>
+              <h4>
+                Curated Chaos
+              </h4>
+              <p>
+                A little bit of everything, hand-picked so you don't have to scroll through junk.
+              </p>
+            </div>
+            <div>
+              <h4>
+                Fast & Friendly
+              </h4>
+              <p>
+                We ship quick, pack with care, and actually love having you—specifically, we love you giving us your money.
+              </p>
+            </div>
+          </div>
+          <div>
+            Go ahead, treat yourself. Your future package is waiting!
+          </div>
+        </div>
+      </main>
+      <footer>
+        <div>
+          <p>
+            <strong>
+              Total:
+            </strong>
+             $
+            0
+          </p>
+          <button
+            class="_checkoutBtn_e4bd92, _disabled_e4bd92"
+          >
+            Checkout
+          </button>
+        </div>
+      </footer>
+    </div>
+  </body>,
+  "container": <div>
+    <header>
+      <div>
+        <h1>
+          Odin Shopping Cart
+        </h1>
+        <nav>
+          <a
+            class="activeNav"
+            data-discover="true"
+            href="/"
+          >
+            Home
+          </a>
+          <a
+            data-discover="true"
+            href="/shop"
+          >
+            Shop
+          </a>
+          <a
+            data-discover="true"
+            href="/cart"
+          >
+            Cart 
+            <p>
+              0
+            </p>
+          </a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <div>
+        <div>
+          <img
+            src="/src/assets/point.jpg"
+          />
+          <h2>
+            Hey! Plz buy our products :)
+          </h2>
+          <p>
+            Look, we’re not playing hard to get. Mostly because we’re desper—uh, I mean, we have cool stuff. So go buy NOW!
+          </p>
+          <p>
+            From the everyday essentials you actually need to those weirdly specific items you impulse-buy at 2:00 AM, we’ve stocked our digital shelves with the absolute best of... well, everything. (GIVE US YOUR MONEY!!)
+          </p>
+        </div>
+        <div>
+          <h3>
+            Here is why you should hit that "Add to Cart" button:
+          </h3>
+          <div>
+            <h4>
+              Zero Fluff
+            </h4>
+            <p>
+              Just awesome, high-quality gear at prices that makes your wallet cry. (oh no)
+            </p>
+          </div>
+          <div>
+            <h4>
+              Curated Chaos
+            </h4>
+            <p>
+              A little bit of everything, hand-picked so you don't have to scroll through junk.
+            </p>
+          </div>
+          <div>
+            <h4>
+              Fast & Friendly
+            </h4>
+            <p>
+              We ship quick, pack with care, and actually love having you—specifically, we love you giving us your money.
+            </p>
+          </div>
+        </div>
+        <div>
+          Go ahead, treat yourself. Your future package is waiting!
+        </div>
+      </div>
+    </main>
+    <footer>
+      <div>
+        <p>
+          <strong>
+            Total:
+          </strong>
+           $
+          0
+        </p>
+        <button
+          class="_checkoutBtn_e4bd92, _disabled_e4bd92"
+        >
+          Checkout
+        </button>
+      </div>
+    </footer>
+  </div>,
+  "debug": [Function],
+  "findAllByAltText": [Function],
+  "findAllByDisplayValue": [Function],
+  "findAllByLabelText": [Function],
+  "findAllByPlaceholderText": [Function],
+  "findAllByRole": [Function],
+  "findAllByTestId": [Function],
+  "findAllByText": [Function],
+  "findAllByTitle": [Function],
+  "findByAltText": [Function],
+  "findByDisplayValue": [Function],
+  "findByLabelText": [Function],
+  "findByPlaceholderText": [Function],
+  "findByRole": [Function],
+  "findByTestId": [Function],
+  "findByText": [Function],
+  "findByTitle": [Function],
+  "getAllByAltText": [Function],
+  "getAllByDisplayValue": [Function],
+  "getAllByLabelText": [Function],
+  "getAllByPlaceholderText": [Function],
+  "getAllByRole": [Function],
+  "getAllByTestId": [Function],
+  "getAllByText": [Function],
+  "getAllByTitle": [Function],
+  "getByAltText": [Function],
+  "getByDisplayValue": [Function],
+  "getByLabelText": [Function],
+  "getByPlaceholderText": [Function],
+  "getByRole": [Function],
+  "getByTestId": [Function],
+  "getByText": [Function],
+  "getByTitle": [Function],
+  "queryAllByAltText": [Function],
+  "queryAllByDisplayValue": [Function],
+  "queryAllByLabelText": [Function],
+  "queryAllByPlaceholderText": [Function],
+  "queryAllByRole": [Function],
+  "queryAllByTestId": [Function],
+  "queryAllByText": [Function],
+  "queryAllByTitle": [Function],
+  "queryByAltText": [Function],
+  "queryByDisplayValue": [Function],
+  "queryByLabelText": [Function],
+  "queryByPlaceholderText": [Function],
+  "queryByRole": [Function],
+  "queryByTestId": [Function],
+  "queryByText": [Function],
+  "queryByTitle": [Function],
+  "rerender": [Function],
+  "unmount": [Function],
+}
+`;
+
+exports[`Header navigation > renders and navigates to home page 2`] = `
 {
   "asFragment": [Function],
   "baseElement": <body>

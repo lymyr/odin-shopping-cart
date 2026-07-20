@@ -7,9 +7,15 @@ import userEvent from "@testing-library/user-event";
 
 const router = createMemoryRouter(routes)
 
-describe("Basic renders and navigation", () => {
-    it("renders home page", () => {
+describe("Header navigation", () => {
+    it("renders and navigates to home page", async () => {
         const page = render(<RouterProvider router={router} />);
+        expect(page).toMatchSnapshot();
+        const user = userEvent.setup()
+        const cartLink = screen.getByRole("link", {name: /Cart+/})
+        await user.click(cartLink)
+        const homeLink = screen.getByRole("link", {name: /Home/})
+        await user.click(homeLink)
         expect(page).toMatchSnapshot();
     });
 
