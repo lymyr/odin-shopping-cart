@@ -1,15 +1,20 @@
+import { useNavigate } from "react-router"
 import styles from "../styles/Button.module.css"
 
 export default function CheckoutFooter({cart}) {
     const total = Math.round(
         cart.reduce((sum, product) => sum + product.price*product.amount, 0)*100
     )/100
+    const nav = useNavigate()
     const classes = total !== 0 ? [styles.checkoutBtn] : [styles.checkoutBtn, styles.disabled]
     return (
         <footer>
             <div>
                 <p><strong>Total:</strong> ${total}</p>
-                <button className={classes.join(", ")}>Checkout</button>
+                <button 
+                    className={classes.join(", ")}
+                    onClick={() => nav("/cart")}
+                >Checkout</button>
             </div>
         </footer>
     )
