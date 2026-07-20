@@ -204,9 +204,28 @@ exports[`Header navigation > navigates to shop page 1`] = `
         </div>
       </header>
       <main>
-        <h1>
-          Loading
-        </h1>
+        <div>
+          <div
+            class="shopWrapper"
+          >
+            <p>
+              id: 
+              1
+              , price: 
+              50.05
+              , title: 
+              product 1
+            </p>
+            <p>
+              id: 
+              2
+              , price: 
+              72.12
+              , title: 
+              product 2
+            </p>
+          </div>
+        </div>
       </main>
       <footer>
         <div>
@@ -259,9 +278,28 @@ exports[`Header navigation > navigates to shop page 1`] = `
       </div>
     </header>
     <main>
-      <h1>
-        Loading
-      </h1>
+      <div>
+        <div
+          class="shopWrapper"
+        >
+          <p>
+            id: 
+            1
+            , price: 
+            50.05
+            , title: 
+            product 1
+          </p>
+          <p>
+            id: 
+            2
+            , price: 
+            72.12
+            , title: 
+            product 2
+          </p>
+        </div>
+      </div>
     </main>
     <footer>
       <div>
