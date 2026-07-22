@@ -10,25 +10,24 @@ const router = createMemoryRouter(routes)
 vi.mock("../components/Card.jsx", () => ({
     default: vi.fn(({id, price, title}) => <p>id: {id}, price: {price}, title: {title}</p>)
 }))
+const products = [
+    {
+        id: 1,
+        price: 50.05,
+        title: "product 1",
+    },
+    {
+        id: 2,
+        price: 72.12,
+        title: "product 2",
+    }
+]
 
 window.fetch = vi.fn(() => {
-    const products = [
-        {
-            id: 1,
-            price: 50.05,
-            title: "product 1",
-        },
-        {
-            id: 2,
-            price: 72.12,
-            title: "product 2",
-        }
-    ]
-
-    return Promise.resolve({
+    return new Promise((resolve) => resolve({
         json: () => Promise.resolve(products),
         ok: true
-    })
+    }))
 })
 
 describe("Header navigation", () => {
@@ -56,9 +55,12 @@ describe("Header navigation", () => {
         const user = userEvent.setup()
         const shopLink = screen.getByRole("link", {name: "Shop"})
         await user.click(shopLink)
-        const loading = screen.getByRole("heading", {name: /Loading+/i})
-        expect(loading).toBeInTheDocument()
-        await waitForElementToBeRemoved(loading)
+        // i used my own cache so loading won't appear on future test loads
+        const loading = screen.queryByRole("heading", {name: /Loading/i}) 
+        if (loading) {
+            expect(loading).toBeInTheDocument()
+            await waitForElementToBeRemoved(loading)
+        }
         expect(page).toMatchSnapshot();
     });
 });

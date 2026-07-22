@@ -89,8 +89,8 @@ function Card({id, title, price, image, cart, setCart, isCart,  cartIndex, cartI
             <div className={styles.imageContainer}>
                 <img src={image}></img>
             </div>
-            <p className={styles.title}>{title}</p>
-            <p className={styles.price}>${amount != 0 && amount != "" ? Math.round(price*amount*100)/100 : price}</p>
+            <p className={styles.title} data-testid="title">{title}</p>
+            <p className={styles.price} data-testid="price">${amount != 0 && amount != "" ? Math.round(price*amount*100)/100 : price}</p>
             <div className={styles.inputGroup}>
                 <input
                     onChange={(e) => handleQuantityChange(e)}
