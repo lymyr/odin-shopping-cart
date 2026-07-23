@@ -10,7 +10,7 @@ export default function CheckoutFooter({cart}) {
     return (
         <footer>
             <div>
-                <p><strong>Total:</strong> ${total}</p>
+                <p data-testid="total"><strong>Total:</strong> ${total}</p>
                 <button 
                     className={classes.join(", ")}
                     onClick={() => total !== 0 && nav("/cart")}

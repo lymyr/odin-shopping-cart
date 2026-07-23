@@ -33,14 +33,19 @@ function getCartAmount() {
     return amount
 }
 
+function getTotalAmount() {
+    const total = screen.getByTestId("total")
+    const amount = parseFloat(total.textContent.split(" ")[1].slice(1, total.textContent.length))
+    return amount
+}
+
 function mySetup() {
     const page = render(<RouterProvider router={router} />);
     const user = userEvent.setup()
-    const navLinks = screen.getAllByRole("link")
-    return {page, user, navLinks}
+    return {page, user}
 }
 function getCards() {
-    const addCartBtns = screen.getAllByRole("button", {name: /Add to Cart|Apply+/i})
+    const submitBtns = screen.getAllByRole("button", {name: /Add to Cart|Apply+/i})
     const inputFields = screen.getAllByRole("textbox");
     const incBtns = screen.getAllByRole("button", {name: "+"})
     const decBtns = screen.getAllByRole("button", {name: "-"})
@@ -48,9 +53,9 @@ function getCards() {
     const prices = screen.getAllByTestId("price")
 
     const card = []
-    for (let i = 0; i < addCartBtns.length; i++) {
+    for (let i = 0; i < submitBtns.length; i++) {
         card.push({
-            addCartBtn: addCartBtns[i],
+            submitBtn: submitBtns[i],
             inputField: inputFields[i],
             incBtn: incBtns[i],
             decBtn: decBtns[i],
@@ -62,26 +67,29 @@ function getCards() {
 }
 
 async function shopSetup() {
-    const {page, user, navLinks} = mySetup()
+    const {page, user} = mySetup()
+    const navLinks = screen.getAllByRole("link")
     await user.click(navLinks[1])
     // i used my own cache so loading won't appear on future test loads
     const loading = screen.queryByRole("heading", {name: /Loading/i}) 
     if (loading) 
         await waitForElementToBeRemoved(loading)
 
-    return {page, user, navLinks}
+    return {page, user}
 }
 
 async function cartSetup() {
-    const {page, user, navLinks} = await shopSetup()
+    const {page, user} = await shopSetup()
+    const navLinks = screen.getAllByRole("link")
+    
     const shopCards = getCards()
     await user.type(shopCards[0].inputField, "{backspace}30")
-    await user.click(shopCards[0].addCartBtn)
+    await user.click(shopCards[0].submitBtn)
     await user.type(shopCards[1].inputField, "{backspace}25")
-    await user.click(shopCards[1].addCartBtn)
+    await user.click(shopCards[1].submitBtn)
     await user.click(navLinks[2])
 
-    return {page, user, navLinks}
+    return {page, user}
 } 
 
 describe("footer interactions", () => {
@@ -97,7 +105,7 @@ describe("footer interactions", () => {
         const {user} = await shopSetup()
         const checkoutBtn = screen.getByRole("button", {name: "Checkout"})
         const cards = getCards()
-        await user.click(cards[0].addCartBtn)
+        await user.click(cards[0].submitBtn)
         await user.click(checkoutBtn)
         expect(screen.getByText(cards[0].title.textContent)).toBeInTheDocument()
         expect(screen.queryByText(cards[1].title.textContent)).toBeNull()
@@ -111,21 +119,22 @@ describe("Adding items to cart", () => {
         const card = getCards()
 
         expect(getCartAmount()).toBe(0)
-        await user.click(card[0].addCartBtn)
+        await user.click(card[0].submitBtn)
         expect(getCartAmount()).toBe(1)
-        await user.click(card[0].addCartBtn)
+        await user.click(card[0].submitBtn)
         expect(getCartAmount()).toBe(2)
-        await user.click(card[1].addCartBtn)
-        await user.click(card[1].addCartBtn)
-        await user.click(card[0].addCartBtn)
+        await user.click(card[1].submitBtn)
+        await user.click(card[1].submitBtn)
+        await user.click(card[0].submitBtn)
         expect(getCartAmount()).toBe(5)
     })
 
     it("renders only added items to cart", async () => {
-        const {user, navLinks} = await shopSetup()
+        const {user} = await shopSetup()
+        const navLinks = screen.getAllByRole("link")
         const shopCards = getCards()
-        await user.click(shopCards[0].addCartBtn)
-        await user.click(shopCards[0].addCartBtn)
+        await user.click(shopCards[0].submitBtn)
+        await user.click(shopCards[0].submitBtn)
         await user.click(navLinks[2])
         const cartCards = getCards()
         expect(shopCards[0].title).toEqual(cartCards[0].title)
@@ -199,7 +208,7 @@ describe("Card interactions", () => {
         const {user} = await shopSetup()
         const card = getCards()
         await user.type(card[0].inputField, "{backspace}")
-        await user.click(card[0].addCartBtn)
+        await user.click(card[0].submitBtn)
         expect(getCartAmount()).toBe(0)
     })
 
@@ -208,7 +217,7 @@ describe("Card interactions", () => {
         const card = getCards()
         await user.type(card[0].inputField, "3")
         expect(card[0].inputField.value).toBe("13")
-        await user.click(card[0].addCartBtn)
+        await user.click(card[0].submitBtn)
         expect(card[0].inputField.value).toBe("1")
     })
 
@@ -222,10 +231,30 @@ describe("Card interactions", () => {
     })
 })
 
-// to do: 
-// - items added changes the total items in cart and total price in real time, 
-// - remove items via 0 or null value, 
-// - update item amount
 describe("Cart interactions", () => {
-    it("")
+    it("changes total items and total price", async () => {
+        const {user} = await cartSetup()
+        const cards = getCards()
+        await user.click(cards[0].decBtn)
+        await user.click(cards[0].decBtn)
+        await user.click(cards[0].decBtn)
+        expect(getTotalAmount()).toBe(((30*(products[0].price*100))/100) + ((25*(products[1].price*100)))/100)
+        expect(getCartAmount()).toBe(30+25)
+        await user.click(cards[0].submitBtn)
+        expect(getTotalAmount()).toBe(27*products[0].price + (25*products[1].price))
+        expect(getCartAmount()).toBe(27+25)
+    })
+
+    it("deletes item from cart if amount is 0", async () => {
+        const {user} = await cartSetup()
+        const cards = getCards()
+        await user.type(cards[0].inputField, "{backspace}{backspace}0")
+        expect(getTotalAmount()).toBe(((30*(products[0].price*100))/100) + ((25*(products[1].price*100)))/100)
+        expect(getCartAmount()).toBe(30+25)
+        await user.click(cards[0].submitBtn)
+        expect(getTotalAmount()).toBe(25*products[1].price)
+        expect(getCartAmount()).toBe(25)
+        const updatedCards = getCards()
+        expect(cards[1]).toEqual(updatedCards[0])
+    })
 })

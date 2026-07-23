@@ -43,7 +43,9 @@ exports[`Header navigation > navigates to cart page 1`] = `
       </main>
       <footer>
         <div>
-          <p>
+          <p
+            data-testid="total"
+          >
             <strong>
               Total:
             </strong>
@@ -98,7 +100,9 @@ exports[`Header navigation > navigates to cart page 1`] = `
     </main>
     <footer>
       <div>
-        <p>
+        <p
+          data-testid="total"
+        >
           <strong>
             Total:
           </strong>
@@ -229,7 +233,9 @@ exports[`Header navigation > navigates to shop page 1`] = `
       </main>
       <footer>
         <div>
-          <p>
+          <p
+            data-testid="total"
+          >
             <strong>
               Total:
             </strong>
@@ -303,7 +309,9 @@ exports[`Header navigation > navigates to shop page 1`] = `
     </main>
     <footer>
       <div>
-        <p>
+        <p
+          data-testid="total"
+        >
           <strong>
             Total:
           </strong>
@@ -460,7 +468,9 @@ exports[`Header navigation > renders and navigates to home page 1`] = `
       </main>
       <footer>
         <div>
-          <p>
+          <p
+            data-testid="total"
+          >
             <strong>
               Total:
             </strong>
@@ -560,7 +570,9 @@ exports[`Header navigation > renders and navigates to home page 1`] = `
     </main>
     <footer>
       <div>
-        <p>
+        <p
+          data-testid="total"
+        >
           <strong>
             Total:
           </strong>
@@ -717,7 +729,9 @@ exports[`Header navigation > renders and navigates to home page 2`] = `
       </main>
       <footer>
         <div>
-          <p>
+          <p
+            data-testid="total"
+          >
             <strong>
               Total:
             </strong>
@@ -817,7 +831,9 @@ exports[`Header navigation > renders and navigates to home page 2`] = `
     </main>
     <footer>
       <div>
-        <p>
+        <p
+          data-testid="total"
+        >
           <strong>
             Total:
           </strong>
