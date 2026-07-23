@@ -1,0 +1,105 @@
+/* main:has(.homeContainer) {
+    margin-bottom: 56px;
+} */
+
+.homeContainer {
+    display:flex;
+    flex-direction: column;
+    gap:3rem;
+    background-color: white;
+    min-height: 100vh;
+    margin-bottom: 0px;
+    box-shadow: 0px 2px 4px rgb(201, 201, 201);
+    color:rgb(31, 31, 31);
+    padding-block: 2rem;
+    --text-spacing: 1rem;
+}
+
+.homeHeader h2 {
+    font-size: 2rem;
+    letter-spacing: -2px;
+    margin-bottom: 1rem;
+    font-weight: 800;
+    text-align: center;
+}
+
+.homeHeader img {
+    width: 60%;
+    float:left;
+    margin-right: 1rem;
+    border-radius: 2px;
+}
+
+.homeHeader p {
+    margin-bottom: var(--text-spacing);
+    font-size: 1.2rem;
+    opacity: 0.8;
+    text-indent: 0.5rem;
+}
+
+.homeBody {
+    display: flex;
+    flex-direction: column;
+    gap: var(--text-spacing);
+}
+
+.homeBody h3 {
+    text-align: center;
+    font-size: 1.4rem;
+    letter-spacing: -0.5px;
+}
+
+.homeBody > div {
+    padding: 48px;
+    box-shadow: 1px 1px 4px rgb(199, 199, 199);
+    display:flex;
+    flex-direction: column;
+    gap: 4px;
+    border-radius: 8px;
+}
+
+.homeBody p {
+    opacity: 0.8;
+}
+
+.homeBody h4 {
+    font-size: 1.4rem;
+    letter-spacing: 1px;
+}
+
+.homeFooter {
+    background-color: var(--secondary-color);
+    color: rgb(230, 113, 113);
+    font-weight: 800;
+    text-align: center;
+    padding: 32px 60px;
+    border-radius: 4px 90px;
+    font-size: 1.8rem;
+}
+
+@media screen and (max-width: 800px) {
+    .homeContainer {
+        --text-spacing: 0.75rem;
+    }
+    .homeHeader img {
+        float:none;
+        width: 100%;
+        height:380px;
+        object-fit: cover;
+        margin:0;
+        margin-bottom: 1rem;
+    }
+
+    .homeHeader p {
+        font-size: 1rem;
+    }
+}
+
+@media screen and (max-width: 500px) {
+    .homeBody > div {
+        padding:32px
+    }
+    .homeFooter {
+        font-size: 1.5rem
+    }
+}

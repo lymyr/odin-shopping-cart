@@ -26,7 +26,9 @@ function Cart() {
                         )}
                 </div> 
                 :
-                <div>Cart empty. Go to shop page so we could get rich :)</div>
+                <div className="log">
+                    <p>Cart empty. Go to shop page so we could get rich :)</p>
+                </div>
             }
             
         </>

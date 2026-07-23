@@ -37,15 +37,18 @@ function Shop() {
     const [cart, setCart, productCache, setProductCache] = useOutletContext()
     const { products, loading, error } = useFetchProducts(productCache, setProductCache)
     const isCart = useLocation().pathname === "/cart"
-
     if (loading)
         return ( 
-            <h1>Loading</h1>
+            <div className="log">
+                <h1 className="loading">Loading</h1>
+            </div>
         )
     else if (error !== null) {
         console.error(error)
         return (
-            <h1>something went wrong :(</h1>
+            <div className="log">
+                <h1>something went wrong :(</h1>
+            </div>
         )
     }
     else if (products != null) {

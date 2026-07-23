@@ -37,8 +37,12 @@ exports[`Header navigation > navigates to cart page 1`] = `
         </div>
       </header>
       <main>
-        <div>
-          Cart empty. Go to shop page so we could get rich :)
+        <div
+          class="log"
+        >
+          <p>
+            Cart empty. Go to shop page so we could get rich :)
+          </p>
         </div>
       </main>
       <footer>
@@ -94,8 +98,12 @@ exports[`Header navigation > navigates to cart page 1`] = `
       </div>
     </header>
     <main>
-      <div>
-        Cart empty. Go to shop page so we could get rich :)
+      <div
+        class="log"
+      >
+        <p>
+          Cart empty. Go to shop page so we could get rich :)
+        </p>
       </div>
     </main>
     <footer>
@@ -417,9 +425,14 @@ exports[`Header navigation > renders and navigates to home page 1`] = `
         </div>
       </header>
       <main>
-        <div>
-          <div>
+        <div
+          class="_homeContainer_621afd"
+        >
+          <div
+            class="_homeHeader_621afd"
+          >
             <img
+              alt="person pointing at the camera"
               src="/src/assets/point.jpg"
             />
             <h2>
@@ -432,7 +445,9 @@ exports[`Header navigation > renders and navigates to home page 1`] = `
               From the everyday essentials you actually need to those weirdly specific items you impulse-buy at 2:00 AM, we’ve stocked our digital shelves with the absolute best of... well, everything. (GIVE US YOUR MONEY!!)
             </p>
           </div>
-          <div>
+          <div
+            class="_homeBody_621afd"
+          >
             <h3>
               Here is why you should hit that "Add to Cart" button:
             </h3>
@@ -461,7 +476,9 @@ exports[`Header navigation > renders and navigates to home page 1`] = `
               </p>
             </div>
           </div>
-          <div>
+          <div
+            class="_homeFooter_621afd"
+          >
             Go ahead, treat yourself. Your future package is waiting!
           </div>
         </div>
@@ -519,9 +536,14 @@ exports[`Header navigation > renders and navigates to home page 1`] = `
       </div>
     </header>
     <main>
-      <div>
-        <div>
+      <div
+        class="_homeContainer_621afd"
+      >
+        <div
+          class="_homeHeader_621afd"
+        >
           <img
+            alt="person pointing at the camera"
             src="/src/assets/point.jpg"
           />
           <h2>
@@ -534,7 +556,9 @@ exports[`Header navigation > renders and navigates to home page 1`] = `
             From the everyday essentials you actually need to those weirdly specific items you impulse-buy at 2:00 AM, we’ve stocked our digital shelves with the absolute best of... well, everything. (GIVE US YOUR MONEY!!)
           </p>
         </div>
-        <div>
+        <div
+          class="_homeBody_621afd"
+        >
           <h3>
             Here is why you should hit that "Add to Cart" button:
           </h3>
@@ -563,7 +587,9 @@ exports[`Header navigation > renders and navigates to home page 1`] = `
             </p>
           </div>
         </div>
-        <div>
+        <div
+          class="_homeFooter_621afd"
+        >
           Go ahead, treat yourself. Your future package is waiting!
         </div>
       </div>
@@ -678,9 +704,14 @@ exports[`Header navigation > renders and navigates to home page 2`] = `
         </div>
       </header>
       <main>
-        <div>
-          <div>
+        <div
+          class="_homeContainer_621afd"
+        >
+          <div
+            class="_homeHeader_621afd"
+          >
             <img
+              alt="person pointing at the camera"
               src="/src/assets/point.jpg"
             />
             <h2>
@@ -693,7 +724,9 @@ exports[`Header navigation > renders and navigates to home page 2`] = `
               From the everyday essentials you actually need to those weirdly specific items you impulse-buy at 2:00 AM, we’ve stocked our digital shelves with the absolute best of... well, everything. (GIVE US YOUR MONEY!!)
             </p>
           </div>
-          <div>
+          <div
+            class="_homeBody_621afd"
+          >
             <h3>
               Here is why you should hit that "Add to Cart" button:
             </h3>
@@ -722,7 +755,9 @@ exports[`Header navigation > renders and navigates to home page 2`] = `
               </p>
             </div>
           </div>
-          <div>
+          <div
+            class="_homeFooter_621afd"
+          >
             Go ahead, treat yourself. Your future package is waiting!
           </div>
         </div>
@@ -780,9 +815,14 @@ exports[`Header navigation > renders and navigates to home page 2`] = `
       </div>
     </header>
     <main>
-      <div>
-        <div>
+      <div
+        class="_homeContainer_621afd"
+      >
+        <div
+          class="_homeHeader_621afd"
+        >
           <img
+            alt="person pointing at the camera"
             src="/src/assets/point.jpg"
           />
           <h2>
@@ -795,7 +835,9 @@ exports[`Header navigation > renders and navigates to home page 2`] = `
             From the everyday essentials you actually need to those weirdly specific items you impulse-buy at 2:00 AM, we’ve stocked our digital shelves with the absolute best of... well, everything. (GIVE US YOUR MONEY!!)
           </p>
         </div>
-        <div>
+        <div
+          class="_homeBody_621afd"
+        >
           <h3>
             Here is why you should hit that "Add to Cart" button:
           </h3>
@@ -824,7 +866,9 @@ exports[`Header navigation > renders and navigates to home page 2`] = `
             </p>
           </div>
         </div>
-        <div>
+        <div
+          class="_homeFooter_621afd"
+        >
           Go ahead, treat yourself. Your future package is waiting!
         </div>
       </div>
