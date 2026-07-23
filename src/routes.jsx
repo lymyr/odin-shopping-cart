@@ -2,6 +2,7 @@ import Home from './pages/Home.jsx';
 import Shop from './pages/Shop.jsx';
 import Cart from './pages/Cart.jsx';
 import App from './App.jsx';
+import Error from './pages/Error.jsx';
 
 const routes = [
   {
@@ -20,7 +21,8 @@ const routes = [
         path: "cart",
         element: <Cart />
       },
-    ]
+    ],
+    errorElement: <Error />
   }
 ]
 

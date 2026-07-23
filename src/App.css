@@ -144,6 +144,30 @@ footer > div {
     }
 }
 
+.error {
+    height: 95vh;
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+}
+
+.error > * {
+    margin-inline: 1rem;
+}
+.error button {
+    padding: 12px 24px;
+    background-color: var(--main-color);
+    font-size: 1.4rem;
+}
+.error button:hover {
+    background-color: var(--secondary-color);
+    color:rgb(255, 211, 255);
+}
+
 @media screen and (max-width: 500px) {
     header > div {
         display: flex;
